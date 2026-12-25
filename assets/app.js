@@ -22,3 +22,12 @@
   });
 
 })();
+
+// 依頼文のコピー
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  const el = document.getElementById(b.dataset.copy);
+  const label = b.textContent;
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'コピーしました'; }
+  catch { getSelection().selectAllChildren(el); b.textContent = '選択しました。長押しでコピーしてください'; }
+  setTimeout(() => { b.textContent = label; }, 2500);
+}));
